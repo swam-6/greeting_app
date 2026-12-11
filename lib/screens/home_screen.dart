@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -62,8 +64,8 @@ class HomeScreen extends StatelessWidget {
                   leading: const Icon(Icons.waving_hand, color: _primary),
                   title: const Text('Greeting Screen'),
                   onTap: () {
-                    Navigator.pop(context);
-                    Navigator.pushNamed(context, '/greeting');
+                    Get.back();
+                    Get.toNamed('/greeting');
                   },
                 ),
 
@@ -71,8 +73,8 @@ class HomeScreen extends StatelessWidget {
                   leading: const Icon(Icons.badge_rounded, color: _primary),
                   title: const Text('Details Screen'),
                   onTap: () {
-                    Navigator.pop(context);
-                    Navigator.pushNamed(context, '/details');
+                    Get.back();
+                    Get.toNamed('/details');
                   },
                 ),
 
@@ -80,9 +82,8 @@ class HomeScreen extends StatelessWidget {
                   leading: const Icon(Icons.person_outline, color: _primary),
                   title: const Text('Profile Screen'),
                   onTap: () {
-                    Navigator.pop(context);
-                    Navigator.pushNamed(
-                      context,
+                    Get.back();
+                    Get.toNamed(
                       '/profile',
                       arguments: {
                         'name': 'Guest',
@@ -138,7 +139,7 @@ class HomeScreen extends StatelessWidget {
                   width: 150,
                   child: ElevatedButton(
                     onPressed: () {
-                      Navigator.pushNamed(context, '/greeting');
+                      Get.toNamed('/greeting');
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: _primary,
@@ -162,7 +163,7 @@ class HomeScreen extends StatelessWidget {
                   width: 150,
                   child: ElevatedButton(
                     onPressed: () {
-                      Navigator.pushNamed(context, '/details');
+                      Get.toNamed('/details');
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: _primary,
@@ -186,8 +187,7 @@ class HomeScreen extends StatelessWidget {
                   width: 150,
                   child: OutlinedButton(
                     onPressed: () {
-                      Navigator.pushNamed(
-                        context,
+                      Get.toNamed(
                         '/profile',
                         arguments: {
                           'name': 'Guest',

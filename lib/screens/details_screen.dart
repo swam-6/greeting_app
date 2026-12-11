@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'profile_screen.dart';
+
+import 'package:get/get.dart';
 
 class DetailsScreen extends StatefulWidget {
   const DetailsScreen({super.key});
@@ -25,14 +26,12 @@ class _DetailsScreenState extends State<DetailsScreen> {
 
   void submitForm() {
     if (_formKey.currentState!.validate()) {
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) => ProfileScreen(
-            name: nameController.text.trim(),
-            email: emailController.text.trim(),
-          ),
-        ),
+      Get.toNamed(
+        '/profile',
+        arguments: {
+          'name': nameController.text.trim(),
+          'email': emailController.text.trim(),
+        },
       );
     }
   }
@@ -68,7 +67,6 @@ class _DetailsScreenState extends State<DetailsScreen> {
     return Scaffold(
       backgroundColor: Theme.of(context).secondaryHeaderColor,
       body: Center(
-        
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),
           child: Container(
@@ -117,7 +115,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
 
                         prefixIcon: Icon(
                           Icons.person_2_sharp,
-                          size: 32, 
+                          size: 32,
                           color: _primary,
                         ),
 
@@ -184,7 +182,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
                         Expanded(
                           child: OutlinedButton(
                             onPressed: () {
-                              Navigator.pop(context);
+                              Get.back();
                             },
                             style: OutlinedButton.styleFrom(
                               foregroundColor: _primary,

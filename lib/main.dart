@@ -7,6 +7,8 @@ import 'package:greeting_app/screens/home_screen.dart';
 import 'package:greeting_app/screens/details_screen.dart';
 import 'package:greeting_app/screens/profile_screen.dart';
 
+import 'package:get/get.dart';
+
 void main() {
   runApp(const GreetingApp());
 }
@@ -16,7 +18,7 @@ class GreetingApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return GetMaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Greeting App',
 
