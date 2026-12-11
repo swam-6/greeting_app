@@ -1,7 +1,7 @@
 
 
 import 'package:flutter/material.dart';
-
+import 'package:get/get.dart';
 class ProfileScreen extends StatelessWidget {
   final String name;
   final String email;
@@ -91,7 +91,7 @@ class ProfileScreen extends StatelessWidget {
                   width: 150,
                   child: ElevatedButton(
                     onPressed: () {
-                      Navigator.pop(context);
+                      Get.back();
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: _primary,

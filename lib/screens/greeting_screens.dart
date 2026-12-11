@@ -1,50 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:greeting_app/controllers/greeting_controller.dart';
+import 'package:get/get.dart';
 
-class GreetingScreen extends StatefulWidget {
+class GreetingScreen extends StatelessWidget {
   const GreetingScreen({super.key});
 
   @override
-  State<GreetingScreen> createState() => _GreetingScreenState();
-}
-
-class _GreetingScreenState extends State<GreetingScreen> {
-  final TextEditingController _nameController = TextEditingController();
-
-  String greetingMessage = '';
-  int greetCount = 0;
-
-  void greetUser() {
-    String name = _nameController.text.trim();
-    
-    setState(() {
-      greetCount++;
-      
-      if (name.isEmpty) {
-        greetingMessage = 'Please enter your name!';
-      } else {
-        greetingMessage = 'Hello, $name! Welcome to Datafusing.';
-      }
-    });
-  }
-
-  void clearInput() {
-    setState(() {
-      _nameController.clear();
-      greetingMessage = '';
-      greetCount = 0;
-    });
-  }
-
-  @override
-  void dispose() {
-    _nameController.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final GreetingController controller = Get.put(GreetingController());
+
     return Scaffold(
-     
       backgroundColor: Theme.of(context).secondaryHeaderColor,
 
       body: Center(
@@ -97,7 +62,7 @@ class _GreetingScreenState extends State<GreetingScreen> {
                 const SizedBox(height: 25),
 
                 TextField(
-                  controller: _nameController,
+                  controller: controller.nameController,
 
                   decoration: const InputDecoration(
                     labelText: 'Enter your name',
@@ -137,16 +102,16 @@ class _GreetingScreenState extends State<GreetingScreen> {
                       ),
                     ),
                   ),
-                  onSubmitted: (_) => greetUser(),
+                  onSubmitted: (_) => controller.greetUser(),
                 ),
-          
+
                 const SizedBox(height: 20),
 
                 Row(
                   children: [
                     Expanded(
                       child: ElevatedButton(
-                        onPressed: greetUser,
+                        onPressed: controller.greetUser,
                         style: ElevatedButton.styleFrom(
                           backgroundColor: const Color.fromARGB(
                             255,
@@ -165,7 +130,7 @@ class _GreetingScreenState extends State<GreetingScreen> {
 
                     Expanded(
                       child: OutlinedButton(
-                        onPressed: clearInput,
+                        onPressed: controller.clearInput,
                         style: OutlinedButton.styleFrom(
                           foregroundColor: const Color.fromARGB(
                             255,
@@ -184,33 +149,37 @@ class _GreetingScreenState extends State<GreetingScreen> {
 
                 const SizedBox(height: 40),
 
-                Text(
-                  greetingMessage,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w600,
-                    fontFamily: 'Poppins',
-                    color: Color.fromARGB(255, 56, 64, 135),
+                Obx(
+                  () => Text(
+                    controller.greetingMessage.value,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w600,
+                      fontFamily: 'Poppins',
+                      color: Color.fromARGB(255, 56, 64, 135),
+                    ),
                   ),
                 ),
 
                 const SizedBox(height: 15),
 
-                Text(
-                  'you have clicked greet me $greetCount ${greetCount == 1 ? 'time' : 'times'}',
-                  style: const TextStyle(
-                    color: const Color.fromARGB(255, 56, 64, 135),
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
+                Obx(
+                  () => Text(
+                    'you have clicked greet me ${controller.greetCount.value} '
+                    '${controller.greetCount.value == 1 ? 'time' : 'times'}',
+                    style: const TextStyle(
+                      color: Color.fromARGB(255, 56, 64, 135),
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
-             
                 const SizedBox(height: 10),
 
                 ElevatedButton(
                   onPressed: () {
-                    Navigator.pop(context);
+                    Get.back();
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color.fromARGB(255, 56, 64, 135),
