@@ -20,13 +20,18 @@ class HomeScreen extends StatelessWidget {
 
       drawer: Align(
         alignment: Alignment.topLeft,
+        heightFactor: 10,
         child: SizedBox(
           width: 220,
           height: 330,
           child: Drawer(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+              side: BorderSide(color: Colors.grey, width: 2),
+            ),
             shadowColor: Colors.black,
             child: ListView(
-              padding: EdgeInsets.zero,
+              padding: EdgeInsets.symmetric(),
               children: [
                 DrawerHeader(
                   decoration: const BoxDecoration(color: _primary),
@@ -86,7 +91,6 @@ class HomeScreen extends StatelessWidget {
                     );
                   },
                 ),
-                
               ],
             ),
           ),
